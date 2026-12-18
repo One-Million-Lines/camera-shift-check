@@ -1,0 +1,37 @@
+[
+  {
+    "file": "healthy.png",
+    "decision": "PASS",
+    "finding": null,
+    "dx_px": null,
+    "dy_px": null
+  },
+  {
+    "file": "shifted.png",
+    "decision": "REVIEW",
+    "finding": "camera_shift",
+    "dx_px": 5,
+    "dy_px": -3
+  },
+  {
+    "file": "dimmed.png",
+    "decision": "REVIEW",
+    "finding": "illumination_change",
+    "dx_px": null,
+    "dy_px": null
+  },
+  {
+    "file": "defocused.png",
+    "decision": "REVIEW",
+    "finding": "focus_degradation",
+    "dx_px": null,
+    "dy_px": null
+  },
+  {
+    "file": "overexposed.png",
+    "decision": "REVIEW",
+    "finding": "clipping_increase",
+    "dx_px": null,
+    "dy_px": null
+  }
+]

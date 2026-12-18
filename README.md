@@ -10,6 +10,7 @@ Detect changes to a fixed industrial inspection camera before they corrupt model
 
 ```bash
 python -m camera_shift_check demo --out output/demo
+python -m pip install -r requirements-test.txt
 python -m unittest discover -s tests -v
 ```
 
@@ -56,6 +57,24 @@ This reference-target method requires a fixed target and bounded shift, with no 
 ## Integration
 
 Camera health findings can accompany inspection events evaluated by [Inspection Gate](https://github.com/One-Million-Lines/inspection-gate). Record camera settings, reference ID and calibration version along with the result. Use a stable scene or fiducial during an idle or maintenance window when the production process permits.
+
+## Calibration target image set
+
+| Reference | Translated capture | Defocus | Overexposure |
+| --- | --- | --- | --- |
+| ![Reference](examples/synthetic_images/reference.png) | ![Translated capture](examples/synthetic_images/shifted.png) | ![Defocus](examples/synthetic_images/defocused.png) | ![Overexposure](examples/synthetic_images/overexposed.png) |
+
+Six PNG frames represent a textured fixed calibration target and controlled acquisition changes. The manifest supplies expected decisions and a known five-pixel horizontal, minus three-pixel vertical shift. The test recovers that displacement and checks lighting, blur and clipping flags.
+
+All images are deterministic, procedurally generated test fixtures with explicit expected results. They do not represent photographs of customer equipment. The images, manifest and generation script are committed to the repository.
+
+```bash
+python -m pip install -r requirements-test.txt
+python -m camera_shift_check check examples/synthetic_images/reference.png examples/synthetic_images/shifted.png --policy examples/synthetic_images/policy.json --out output/calibration-check
+python -m unittest discover -s tests -v
+```
+
+The source generator can be run with `python -m examples.generate_synthetic_images` from the repository root. Existing committed fixtures can be tested without regenerating them. See the manifest under `examples/synthetic_images/` for sample-level context and expected results.
 
 ## License
 

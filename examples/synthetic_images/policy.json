@@ -1,0 +1,10 @@
+{
+  "search_px": 8,
+  "sample_step": 3,
+  "max_shift_px": 1.5,
+  "max_brightness_delta": 18,
+  "min_focus_ratio": 0.55,
+  "max_clipping_increase": 0.06,
+  "min_correlation": 0.6,
+  "min_peak_margin": 0.02
+}
